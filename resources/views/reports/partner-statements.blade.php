@@ -670,10 +670,12 @@
                  class="relative w-full max-w-3xl bg-white rounded-2xl shadow-xl overflow-hidden max-h-[88vh] flex flex-col z-10 my-auto"
                  @click.stop>
                 
-                {{-- Dark Header --}}
-                <div class="bg-[#2a2415] p-5 text-white flex items-center justify-between relative overflow-hidden border-b border-[#00A5B7]/30 flex-shrink-0">
+                {{-- Modal Header --}}
+                <div class="erp-modal-header p-5 text-white flex items-center justify-between relative overflow-hidden flex-shrink-0"
+                     style="background: linear-gradient(90deg, #008B9B 0%, #00A5B7 55%, #1DB8C8 100%); border-bottom: 1px solid #008B9B;">
                     <div>
-                        <span class="inline-block px-2.5 py-0.5 bg-[#00A5B7]/30 text-[#f3e5ab] text-[9px] font-black uppercase tracking-wider rounded border border-[#00A5B7]/40 mb-1">PARTNER PAYOUT SETUP</span>
+                        <span class="inline-block px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded mb-1"
+                              style="background-color: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.35); color: #ffffff;">PARTNER PAYOUT SETUP</span>
                         <h2 class="font-black text-base uppercase tracking-wider text-white">Record Partner Payout</h2>
                     </div>
                     <button type="button" @click="showPayoutModal = false" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold text-xs transition cursor-pointer">✕</button>

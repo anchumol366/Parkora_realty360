@@ -108,6 +108,12 @@
     box-shadow: 0 2px 8px var(--theme-primary-ring) !important;
 }
 
+.erp-modal-header {
+    background: linear-gradient(90deg, #008B9B 0%, #00A5B7 55%, #1DB8C8 100%) !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid #008B9B !important;
+}
+
 /* 🎨 Global Common Class for Table Headers (Whole Software) */
 .erp-table-header,
 .table-header-theme,

@@ -12,7 +12,7 @@
         <div class="flex flex-wrap items-center gap-2.5">
             <div x-data="{ open: false }">
                 <button @click="open = true" 
-                        class="inline-flex items-center gap-2 rounded-xl bg-[#00A5B7] hover:bg-[#8e7a23] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-md transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer shrink-0">
+                        class="inline-flex items-center gap-2 rounded-xl bg-[#00A5B7] hover:bg-[#008B9B] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-md transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer shrink-0">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     Register Partner
                 </button>
@@ -22,11 +22,11 @@
                      class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm"
                      style="display: none;">
                  <div @click.away="open = false" class="bg-white rounded-2xl shadow-2xl w-full max-w-md flex flex-col relative z-10 animate-fade-in-up">
-                    <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800 px-6 py-4 border-b border-primary-500/10 rounded-t-2xl shrink-0">
-                        <div class="absolute -top-12 -right-12 w-48 h-48 bg-[#00A5B7]/15 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="erp-modal-header relative overflow-hidden px-6 py-4 rounded-t-2xl shrink-0"
+                         style="background: linear-gradient(90deg, #008B9B 0%, #00A5B7 55%, #1DB8C8 100%); border-bottom: 1px solid #008B9B;">
                         <div class="relative z-10 flex items-center justify-between">
                             <h3 class="text-sm font-bold text-white uppercase tracking-wide">Register New Partner</h3>
-                            <button @click="open = false" class="text-slate-400 hover:text-white transition">
+                            <button @click="open = false" class="text-white hover:opacity-80 transition">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                             </button>
                         </div>
@@ -199,8 +199,8 @@
             @foreach($partners as $partner)
                 <div x-show="selectedPartner === {{ $partner->id }}" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm transition-opacity text-left" style="display: none;">
                     <div @click.away="selectedPartner = null" class="bg-white rounded-2xl shadow-2xl w-full max-w-lg text-left animate-fade-in-up flex flex-col">
-                        <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800 px-6 py-4 border-b border-primary-500/10 rounded-t-2xl shrink-0">
-                            <div class="absolute -top-12 -right-12 w-48 h-48 bg-[#00A5B7]/15 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="erp-modal-header relative overflow-hidden px-6 py-4 rounded-t-2xl shrink-0"
+                             style="background: linear-gradient(90deg, #008B9B 0%, #00A5B7 55%, #1DB8C8 100%); border-bottom: 1px solid #008B9B;">
                             <div class="relative z-10 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
@@ -208,7 +208,7 @@
                                     </div>
                                     <h3 class="text-sm font-bold text-white uppercase tracking-wide">Partner Profile</h3>
                                 </div>
-                                <button @click="selectedPartner = null" class="text-slate-400 hover:text-white transition">
+                                <button @click="selectedPartner = null" class="text-white hover:opacity-80 transition">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                 </button>
                             </div>
@@ -304,14 +304,14 @@
                                     this.total = sum;
                                 }
                             }">
-                                <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800 px-6 py-4 border-b border-primary-500/10 rounded-t-2xl shrink-0">
-                                    <div class="absolute -top-12 -right-12 w-48 h-48 bg-[#00A5B7]/15 rounded-full blur-3xl pointer-events-none"></div>
+                                <div class="erp-modal-header relative overflow-hidden px-6 py-4 rounded-t-2xl shrink-0"
+                                     style="background: linear-gradient(90deg, #008B9B 0%, #00A5B7 55%, #1DB8C8 100%); border-bottom: 1px solid #008B9B;">
                                     <div class="relative z-10 flex items-center justify-between">
                                         <div>
                                             <h3 class="text-sm font-bold text-white uppercase tracking-wide">Configure Shares - {{ $project->name }}</h3>
-                                            <p class="text-[11px] text-slate-300 mt-0.5">Assign collection share percentages to partners for this project.</p>
+                                            <p class="text-[11px] text-white mt-0.5" style="opacity: 0.9;">Assign collection share percentages to partners for this project.</p>
                                         </div>
-                                        <button @click="shareModal = false" class="text-slate-400 hover:text-white transition">
+                                        <button @click="shareModal = false" class="text-white hover:opacity-80 transition">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                         </button>
                                     </div>
@@ -408,10 +408,12 @@
              class="relative w-full max-w-3xl bg-white rounded-2xl shadow-xl overflow-hidden max-h-[88vh] flex flex-col z-10 my-auto"
              @click.stop>
             
-            {{-- Dark Header --}}
-            <div class="bg-[#2a2415] p-5 text-white flex items-center justify-between relative overflow-hidden border-b border-[#00A5B7]/30 flex-shrink-0">
+            {{-- Modal Header --}}
+            <div class="erp-modal-header p-5 text-white flex items-center justify-between relative overflow-hidden flex-shrink-0"
+                 style="background: linear-gradient(90deg, #008B9B 0%, #00A5B7 55%, #1DB8C8 100%); border-bottom: 1px solid #008B9B;">
                 <div>
-                    <span class="inline-block px-2.5 py-0.5 bg-[#00A5B7]/30 text-[#f3e5ab] text-[9px] font-black uppercase tracking-wider rounded border border-[#00A5B7]/40 mb-1">PARTNER PAYOUT SETUP</span>
+                    <span class="inline-block px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded mb-1"
+                          style="background-color: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.35); color: #ffffff;">PARTNER PAYOUT SETUP</span>
                     <h2 class="font-black text-base uppercase tracking-wider text-white">Record Partner Payout</h2>
                 </div>
                 <button type="button" @click="showPayoutModal = false" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold text-xs transition cursor-pointer">✕</button>
@@ -734,7 +736,7 @@
         </div>
     </div>
 
-    <!-- TABASCO HINDUSTAN INFRA - EXECUTIVE OVERVIEW DASHBOARD -->
+    <!-- PROJECT EXECUTIVE OVERVIEW DASHBOARD -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
@@ -747,7 +749,7 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                 </div>
                 <div>
-                    <h2 class="text-base font-extrabold text-[#7E6A1B] uppercase tracking-wider">Tabasco Hindustan Infra - Executive Overview</h2>
+                    <h2 class="text-base font-extrabold text-[#7E6A1B] uppercase tracking-wider">{{ $dashboardProject ? $dashboardProject->name : 'Project' }} - Executive Overview</h2>
                     <p class="text-[10px] text-slate-500 font-medium">Real-time Project Performance & Property Allocation Matrix</p>
                 </div>
             </div>
@@ -875,11 +877,12 @@
                      @click.stop>
                     
                     {{-- Header --}}
-                    <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 px-6 py-5 border-b border-[#00A5B7]/10 flex-shrink-0">
-                        <div class="absolute -top-12 -right-12 w-32 h-32 bg-[#00A5B7]/15 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="erp-modal-header relative overflow-hidden px-6 py-5 flex-shrink-0"
+                         style="background: linear-gradient(90deg, #008B9B 0%, #00A5B7 55%, #1DB8C8 100%); border-bottom: 1px solid #008B9B;">
                         <div class="relative z-10 flex items-center justify-between gap-4">
                             <div>
-                                <span class="px-2 py-0.5 rounded bg-[#00A5B7]/20 text-[#33C2D1] text-[9px] font-bold uppercase tracking-widest whitespace-nowrap">Project Portfolio</span>
+                                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-widest whitespace-nowrap"
+                                      style="background-color: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.35); color: #ffffff;">Project Portfolio</span>
                                 <h2 class="text-sm font-extrabold text-white uppercase tracking-wider mt-1">Edit Project Specifications</h2>
                             </div>
                             <button type="button" @click="editProjectModal = false" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition focus:outline-none shrink-0 text-xs">✕</button>
@@ -1041,7 +1044,7 @@
                             <button type="button" @click="editProjectModal = false" class="px-4 py-2 border border-slate-250 hover:bg-slate-100 text-slate-655 text-xs font-bold rounded-xl transition uppercase tracking-wider">
                                 Cancel
                             </button>
-                            <button type="submit" class="px-5 py-2 rounded-xl bg-[#00A5B7] hover:bg-[#8e7a23] text-white text-xs font-bold shadow-md uppercase transition tracking-wider">
+                            <button type="submit" class="px-5 py-2 rounded-xl bg-[#00A5B7] hover:bg-[#008B9B] text-white text-xs font-bold shadow-md uppercase transition tracking-wider">
                                 Save Changes
                             </button>
                         </div>
