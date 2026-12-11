@@ -1,0 +1,151 @@
+<x-erp-layout title="Partner Ledger" headerTitle="Partner Current Account Statement">
+
+<div class="max-w-[1800px] mx-auto space-y-6">
+
+    {{-- Top Navigation & Title --}}
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-2">
+            <a href="{{ route('partners.index') }}" class="p-1.5 border border-slate-200 hover:bg-slate-50 rounded-lg text-slate-500 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            </a>
+            <div>
+                <h1 class="text-lg font-bold text-slate-900 tracking-tight uppercase">{{ $partner->name }} - Current Account</h1>
+                <p class="text-xs text-slate-500 mt-1">Capital & drawings account ledger showing partner capital injections and flexible payouts disbursed.</p>
+            </div>
+        </div>
+
+        {{-- Filter by Project --}}
+        <div>
+            <form method="GET" action="{{ route('partners.statement', $partner->id) }}" class="flex items-center gap-2">
+                <select name="project_id" onchange="this.form.submit()"
+                        class="px-3 py-2 bg-white border border-slate-250 rounded-xl text-xs text-slate-700 cursor-pointer focus:outline-none transition-all">
+                    <option value="">All Projects Combined</option>
+                    @foreach($projects as $p)
+                        <option value="{{ $p->id }}" {{ $projectId == $p->id ? 'selected' : '' }}>{{ $p->name }}</option>
+                    @endforeach
+                </select>
+                @if($projectId)
+                    <a href="{{ route('partners.statement', $partner->id) }}?project_id=" class="px-3 py-2 border border-slate-200 hover:bg-slate-50 text-slate-500 rounded-xl text-xs font-bold transition uppercase tracking-wide text-center">Clear</a>
+                @endif
+            </form>
+        </div>
+    </div>
+
+    {{-- Statement Summary Cards --}}
+    @php
+        $totalCredits = $ledger->sum('credit');
+        $totalDebits = $ledger->sum('debit');
+        $netBalance = $totalCredits - $totalDebits;
+    @endphp
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {{-- Total Credits Card --}}
+        <div class="text-left p-3.5 rounded-2xl border border-l-[6px] border-l-emerald-500 border-y-slate-200/80 border-r-slate-200/80 bg-white transition-all duration-300 space-y-1 hover:-translate-y-1.5 hover:shadow-md cursor-default">
+            <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-widest text-slate-600">
+                <span>Capital Inflow (Credits)</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-xs"></span>
+            </div>
+            <div class="text-base font-black font-mono text-emerald-700">
+                ₹{{ number_format($totalCredits, 2) }}
+            </div>
+            <div class="text-[10px] font-medium text-slate-400">Total Capital Contributed</div>
+        </div>
+
+        {{-- Total Payouts Card --}}
+        <div class="text-left p-3.5 rounded-2xl border border-l-[6px] border-l-rose-500 border-y-slate-200/80 border-r-slate-200/80 bg-white transition-all duration-300 space-y-1 hover:-translate-y-1.5 hover:shadow-md cursor-default">
+            <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-widest text-slate-600">
+                <span>Total Paid-out (Debits)</span>
+                <span class="w-2 h-2 rounded-full bg-rose-500 shadow-xs"></span>
+            </div>
+            <div class="text-base font-black font-mono text-rose-700">
+                ₹{{ number_format($totalDebits, 2) }}
+            </div>
+            <div class="text-[10px] font-medium text-slate-400">Total Debits</div>
+        </div>
+
+        {{-- Running Balance Card --}}
+        <div class="text-left p-3.5 rounded-2xl border border-l-[6px] {{ $netBalance < 0 ? 'border-l-indigo-600' : 'border-l-[#00A5B7]' }} border-y-slate-200/80 border-r-slate-200/80 bg-white transition-all duration-300 space-y-1 hover:-translate-y-1.5 hover:shadow-md cursor-default">
+            <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-widest text-slate-600">
+                <span>{{ $netBalance < 0 ? 'Net Drawings Disbursed' : 'Net Capital Balance' }}</span>
+                <span class="w-2 h-2 rounded-full {{ $netBalance < 0 ? 'bg-indigo-600' : 'bg-[#00A5B7]' }} shadow-xs"></span>
+            </div>
+            <div class="text-base font-black font-mono {{ $netBalance < 0 ? 'text-indigo-800' : 'text-emerald-800' }}">
+                ₹{{ number_format(abs($netBalance), 2) }}
+            </div>
+            <div class="text-[10px] font-medium text-slate-400">{{ $netBalance < 0 ? 'Payouts disbursed in excess of capital' : 'Current Status' }}</div>
+        </div>
+    </div>
+
+    {{-- Ledger Table --}}
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Account Transaction Ledger</h2>
+            <span class="text-[10px] bg-slate-100 border text-slate-500 font-mono px-2 py-0.5 rounded uppercase">Ledger Account: {{ $partner->linkedAccount->code ?? 'N/A' }}</span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+                <thead>
+                    <tr class="bg-[#00A5B7] text-white border-b border-[#008B9B]">
+                        <th class="px-5 py-3 font-extrabold text-white uppercase tracking-widest text-[9px]">Date</th>
+                        <th class="px-5 py-3 font-extrabold text-white uppercase tracking-widest text-[9px]">Type</th>
+                        <th class="px-5 py-3 font-extrabold text-white uppercase tracking-widest text-[9px]">Description</th>
+                        <th class="px-5 py-3 font-extrabold text-white uppercase tracking-widest text-[9px] text-right">Credit (+)</th>
+                        <th class="px-5 py-3 font-extrabold text-white uppercase tracking-widest text-[9px] text-right">Debit (-)</th>
+                        <th class="px-5 py-3 font-extrabold text-white uppercase tracking-widest text-[9px] text-right">Running Balance</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-medium">
+                    @forelse($ledger as $row)
+                        <tr class="hover:bg-slate-50/50 transition-all">
+                            <td class="px-5 py-4 text-slate-500 font-mono">
+                                {{ $row['date']->format('d M Y h:i A') }}
+                            </td>
+                            <td class="px-5 py-4">
+                                @php
+                                    $badge = str_contains($row['type'], 'Collection')
+                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-100'
+                                        : 'bg-rose-50 text-rose-700 border-rose-100';
+                                @endphp
+                                <span class="badge-pill border px-2 py-0.5 rounded-lg text-[9px] uppercase font-bold {{ $badge }}">
+                                    {{ $row['type'] }}
+                                </span>
+                            </td>
+                            <td class="px-5 py-4 text-slate-700">
+                                {{ $row['description'] }}
+                            </td>
+                            <td class="px-5 py-4 text-right text-emerald-700 font-bold">
+                                {{ $row['credit'] > 0 ? '₹' . number_format($row['credit'], 2) : '-' }}
+                            </td>
+                            <td class="px-5 py-4 text-right text-rose-700 font-bold">
+                                {{ $row['debit'] > 0 ? '₹' . number_format($row['debit'], 2) : '-' }}
+                            </td>
+                            <td class="px-5 py-4 text-right font-bold text-slate-800">
+                                ₹{{ number_format($row['balance'], 2) }}
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-5 py-12 text-center text-slate-450 italic">No ledger transactions found for this selection.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {{-- Record Payout Panel --}}
+    <div class="bg-white rounded-2xl border border-amber-200/60 shadow-sm p-5 flex items-center justify-between">
+        <div>
+            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Record Payout / Disbursement</h3>
+            <p class="text-[10px] text-slate-400 mt-0.5">Log a direct payment made to {{ $partner->name }}.</p>
+        </div>
+        <a href="{{ route('reports.partner_statements', ['partner_id' => $partner->id, 'open_payout_modal' => 1]) }}"
+           class="px-5 py-2.5 bg-[#00A5B7] hover:bg-[#8e7a23] text-white text-xs font-black rounded-xl transition uppercase tracking-wider shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            <span>RECORD PAYOUT</span>
+        </a>
+    </div>
+
+</div>
+
+</x-erp-layout>

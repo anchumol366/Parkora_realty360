@@ -1,0 +1,1257 @@
+/* ==========================================================================
+   Tabasco Stylesheet - Hindustan Real Estate ERP
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+/* --------------------------------------------------------------------------
+   Global ERP Theme Variables & Reusable Classes (Whole Software)
+   - Table Headers: Change --erp-table-header-bg to change all table header colors
+   - Form Inputs & Selects: Common class .erp-input, .erp-select, .erp-border-input
+   -------------------------------------------------------------------------- */
+:root {
+    /* 🎨 Global Main Theme Palette (Change here to rebrand entire application) */
+    --theme-primary: #00A5B7;
+    --theme-primary-hover: #008B9B;
+    --theme-primary-dark: #006E7A;
+    --theme-primary-light: #F0FBFD;
+    --theme-primary-bg: rgba(0, 165, 183, 0.1);
+    --theme-primary-bg-hover: rgba(0, 165, 183, 0.15);
+    --theme-primary-border: rgba(0, 165, 183, 0.3);
+    --theme-primary-ring: rgba(0, 165, 183, 0.2);
+    --theme-text: #006E7A;
+    --theme-text-dark: #011F5E;
+
+    /* 🎨 Table Headers Theme */
+    --erp-table-header-bg: #011F5E;
+    --erp-table-header-text: #ffffff;
+    --erp-table-header-border: #011645;
+    --sales-desk-table-header-bg: #011F5E;
+    --sales-desk-table-header-text: #ffffff;
+    --sales-desk-table-header-border: #011645;
+
+    /* 🎨 Input & Component Borders */
+    --erp-border-idle: #cbd5e1;
+    --erp-border-hover: rgba(0, 165, 183, 0.6);
+    --erp-border-focus: #00A5B7;
+    --erp-focus-ring: rgba(0, 165, 183, 0.2);
+}
+
+/* 🎨 Global Theme Classes (Reusable Across Entire Application) */
+.theme-btn-primary,
+.theme-btn {
+    background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-hover) 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 2px 6px var(--theme-primary-ring) !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.theme-btn-primary:hover,
+.theme-btn:hover {
+    background: linear-gradient(135deg, var(--theme-primary-hover) 0%, var(--theme-primary-dark) 100%) !important;
+    box-shadow: 0 4px 12px var(--theme-primary-ring) !important;
+}
+
+.theme-btn-outline {
+    background: transparent !important;
+    border: 1.5px solid var(--theme-primary) !important;
+    color: var(--theme-primary) !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.theme-btn-outline:hover {
+    background-color: var(--theme-primary-bg) !important;
+    color: var(--theme-primary-dark) !important;
+}
+
+.theme-text-primary,
+.theme-text {
+    color: var(--theme-primary) !important;
+}
+
+.theme-text-dark {
+    color: var(--theme-text) !important;
+}
+
+.theme-bg-primary {
+    background-color: var(--theme-primary) !important;
+    color: #ffffff !important;
+}
+
+.theme-bg-soft {
+    background-color: var(--theme-primary-bg) !important;
+    color: var(--theme-text) !important;
+}
+
+.theme-border {
+    border-color: var(--theme-primary) !important;
+}
+
+.theme-border-soft {
+    border-color: var(--theme-primary-border) !important;
+}
+
+.theme-icon {
+    color: var(--theme-primary) !important;
+}
+
+.theme-badge {
+    background-color: var(--theme-primary-bg) !important;
+    color: var(--theme-text) !important;
+    border: 1px solid var(--theme-primary-border) !important;
+}
+
+.theme-active-tab {
+    background-color: var(--theme-primary) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px var(--theme-primary-ring) !important;
+}
+
+/* 🎨 Global Common Class for Table Headers (Whole Software) */
+.erp-table-header,
+.table-header-theme,
+.sales-desk-table-header,
+thead.erp-table-header,
+thead.erp-table-header th,
+thead.table-header-theme,
+thead.table-header-theme th,
+thead.sales-desk-table-header,
+thead.sales-desk-table-header th,
+tr.erp-table-header,
+tr.erp-table-header th,
+tr.table-header-theme,
+tr.table-header-theme th,
+tr.sales-desk-table-header,
+tr.sales-desk-table-header th {
+    background-color: var(--erp-table-header-bg) !important;
+    background-image: none !important;
+    color: var(--erp-table-header-text) !important;
+    border-color: var(--erp-table-header-border) !important;
+}
+
+/* 🎨 Global Common Class for Inputs, Selects & Search Filters (Whole Software) */
+.erp-input,
+.erp-select,
+.erp-filter-input,
+.erp-search-input,
+.erp-border-input,
+.erp-date-input {
+    width: 100%;
+    height: 38px !important;
+    padding: 0 0.875rem;
+    border: 1px solid var(--erp-border-idle) !important;
+    background-color: #f8fafc;
+    color: #1e293b;
+    border-radius: 0.75rem !important;
+    /* rounded-xl */
+    font-size: 0.75rem;
+    /* text-xs */
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+    outline: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Dedicated search input with icon spacing */
+.erp-search-input,
+.erp-filter-input.erp-search-input {
+    padding-left: 2.25rem !important;
+    /* 36px padding-left ensures icon never overlaps placeholder text */
+    padding-right: 2rem !important;
+}
+
+/* Dedicated date input with icon spacing */
+.erp-date-input,
+.erp-filter-input.erp-date-input,
+input[type="date"].erp-input,
+input[type="date"].erp-filter-input,
+input[type="date"].erp-date-input {
+    padding-left: 2.35rem !important;
+    /* Ensures calendar icon on the left never overlaps the date digits */
+    padding-right: 0.625rem !important;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+    padding-left: 0.2rem;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.2s ease-in-out;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+.erp-input:hover,
+.erp-select:hover,
+.erp-filter-input:hover,
+.erp-search-input:hover,
+.erp-border-input:hover,
+.erp-date-input:hover {
+    background-color: #ffffff;
+    border-color: var(--erp-border-hover) !important;
+}
+
+.erp-input:focus,
+.erp-select:focus,
+.erp-filter-input:focus,
+.erp-search-input:focus,
+.erp-border-input:focus,
+.erp-date-input:focus,
+.erp-input:focus-visible,
+.erp-select:focus-visible,
+.erp-filter-input:focus-visible,
+.erp-search-input:focus-visible,
+.erp-border-input:focus-visible,
+.erp-date-input:focus-visible {
+    background-color: #ffffff !important;
+    border-color: var(--erp-border-focus) !important;
+    box-shadow: 0 0 0 3px var(--erp-focus-ring) !important;
+    --tw-ring-color: var(--erp-focus-ring) !important;
+    outline: none !important;
+}
+
+/* 🎨 Global Common Classes for Custom Dropdown Filter Components */
+.erp-dropdown-trigger,
+.erp-filter-dropdown-btn {
+    width: 100%;
+    height: 38px;
+    padding: 0 0.875rem;
+    border: 1px solid var(--erp-border-idle) !important;
+    background-color: #f8fafc;
+    color: #1e293b;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease-in-out;
+    outline: none !important;
+}
+
+.erp-dropdown-trigger svg,
+.erp-filter-dropdown-btn svg,
+.erp-filter-icon,
+.erp-input-icon {
+    color: #00A5B7 !important;
+    flex-shrink: 0;
+}
+
+.erp-dropdown-trigger:hover,
+.erp-filter-dropdown-btn:hover {
+    background-color: #ffffff;
+    border-color: var(--erp-border-hover) !important;
+}
+
+.erp-dropdown-trigger.active,
+.erp-dropdown-trigger:focus,
+.erp-filter-dropdown-btn.active,
+.erp-filter-dropdown-btn:focus {
+    background-color: #ffffff !important;
+    border-color: var(--erp-border-focus) !important;
+    box-shadow: 0 0 0 3px var(--erp-focus-ring) !important;
+    color: #0f172a !important;
+}
+
+.erp-dropdown-popover,
+.erp-filter-popover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    margin-top: 0.375rem;
+    background-color: #ffffff;
+    border: 2px solid rgba(0, 165, 183, 0.4) !important;
+    border-radius: 0.75rem;
+    box-shadow: 0 12px 36px -6px rgba(0, 165, 183, 0.25) !important;
+    overflow: hidden;
+    max-height: 16rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+}
+
+.erp-dropdown-option,
+.erp-filter-option {
+    padding: 0.625rem 0.875rem;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.15s ease-in-out;
+}
+
+.erp-dropdown-option:hover,
+.erp-filter-option:hover {
+    background-color: rgba(0, 165, 183, 0.1) !important;
+    color: #006E7A !important;
+}
+
+.erp-dropdown-option.selected,
+.erp-filter-option.selected {
+    background-color: rgba(0, 165, 183, 0.15) !important;
+    border-left: 4px solid #00A5B7 !important;
+    font-weight: 900 !important;
+    color: #006E7A !important;
+}
+
+.erp-dropdown-option.selected-all,
+.erp-filter-option.selected-all {
+    background-color: #00A5B7 !important;
+    color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   Standardized Filter Bar Layout Grid System (Guaranteed Cross-Device Layout)
+   -------------------------------------------------------------------------- */
+.erp-filter-card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    padding: 1rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease-in-out;
+}
+
+.erp-filter-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .erp-filter-container {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.erp-filter-grid-5 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.75rem;
+    flex: 1 1 0%;
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .erp-filter-grid-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .erp-filter-grid-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+.erp-filter-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.75rem;
+    flex: 1 1 0%;
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .erp-filter-grid-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .erp-filter-grid-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    .erp-filter-grid-6 {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.erp-filter-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.75rem;
+    flex: 1 1 0%;
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .erp-filter-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .erp-filter-grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.erp-filter-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.75rem;
+    flex: 1 1 0%;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .erp-filter-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.erp-filter-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.75rem;
+    flex: 1 1 0%;
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .erp-filter-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 🎨 Unified Filter & Dropdown Theme Styling */
+select,
+input[type="text"],
+input[type="date"],
+input[type="number"],
+input[type="email"],
+input[type="search"],
+textarea {
+    accent-color: #00A5B7 !important;
+}
+
+/* Remove browser default blue focus outline across all filter dropdowns & inputs */
+select:focus,
+select:focus-visible,
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="search"]:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: #00A5B7 !important;
+    box-shadow: 0 0 0 3px rgba(0, 165, 183, 0.18) !important;
+}
+
+/* Option selection theme highlight */
+select option:checked {
+    background: #00A5B7 !important;
+    background-color: #00A5B7 !important;
+    color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   Readability Overrides for Ultra-Small Tailwind Font Classes
+   -------------------------------------------------------------------------- */
+.text-\[8px\] {
+    font-size: 10px !important;
+}
+
+.text-\[9px\] {
+    font-size: 11px !important;
+}
+
+.text-\[10px\] {
+    font-size: 12px !important;
+}
+
+.text-\[11px\] {
+    font-size: 13px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Body & Layout Structure
+   -------------------------------------------------------------------------- */
+html,
+body,
+*,
+button,
+input,
+select,
+textarea {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    letter-spacing: -0.01em;
+}
+
+/* Dark Mode Overrides */
+html.dark body {
+    background-color: #011540 !important;
+    color: #f1f5f9 !important;
+}
+
+html.dark header {
+    background-color: #011F5E !important;
+    border-color: #292724 !important;
+}
+
+html.dark .bg-white {
+    background-color: #011F5E !important;
+    color: #f1f5f9 !important;
+    border-color: #292724 !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-100 {
+    background-color: #292724 !important;
+    color: #f8fafc !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+    color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+html.dark table thead {
+    background-color: #011540 !important;
+    color: #f8fafc !important;
+}
+
+html.dark table tbody tr:hover {
+    background-color: #292724 !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-100 {
+    border-color: #2e2810 !important;
+}
+
+/* Scrollbar Customization - Premium Tabasco Gold Styling */
+* {
+    scrollbar-width: thin;
+    /* scrollbar-color: #00A5B7 transparent; */
+    scrollbar-color: #cbcac65c transparent !important
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(241, 245, 249, 0.6);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00A5B7 0%, #33C2D1 100%);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #008B9B 0%, #00A5B7 100%);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 165, 183, 0.45);
+    border-radius: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 165, 183, 0.85);
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* --------------------------------------------------------------------------
+   Navigation & Sidebar Menu - Luxury White Background Theme
+   -------------------------------------------------------------------------- */
+aside.fixed {
+    width: 16.5rem !important;
+    background: #ffffff !important;
+    border-right: 1px solid #ededed !important;
+    box-shadow: 2px 0 16px 0 rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Ensure desktop main content area leaves exact clearance for sidebar */
+@media (min-width: 1024px) {
+
+    body>div.flex.flex-col.min-h-screen,
+    .lg\:pl-80,
+    .lg\:pl-72,
+    .lg\:pl-56,
+    .lg\:pl-44 {
+        padding-left: 16.5rem !important;
+    }
+}
+
+aside.fixed .h-28,
+aside.fixed .h-24,
+aside.fixed .bg-black {
+    background: #ffffff !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+#sidebar-nav {
+    background: #ffffff !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: #cbcac65c transparent !important;
+}
+
+#sidebar-nav::-webkit-scrollbar {
+    width: 4px !important;
+}
+
+#sidebar-nav::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+#sidebar-nav::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00A5B7 0%, #33C2D1 100%) !important;
+    border-radius: 999px !important;
+}
+
+/* Category Section Headers (Lighter Version of Black / Neutral Charcoal) */
+#sidebar-nav p,
+aside.fixed p {
+    color: #52525b !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    padding-top: 1.25rem !important;
+    padding-bottom: 0.35rem !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    margin: 0 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+}
+
+/* Top-level Menu Items & Parent Accordions */
+.nav-item,
+#sidebar-nav button,
+#sidebar-nav a.nav-item,
+#sidebar-nav>div>a.nav-item,
+#sidebar-nav>a {
+    position: relative;
+    transition: all 0.2s ease;
+    color: #000000 !important;
+    font-weight: 500 !important;
+    font-size: 16px !important;
+    background: transparent !important;
+    border-radius: 8px !important;
+    white-space: nowrap !important;
+}
+
+#sidebar-nav button>div:first-child,
+#sidebar-nav a.nav-item,
+#sidebar-nav>div>a.nav-item,
+#sidebar-nav>a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+}
+
+#sidebar-nav button span,
+#sidebar-nav a.nav-item span,
+#sidebar-nav>div>a.nav-item span,
+#sidebar-nav>a span {
+    white-space: nowrap !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Parkora Teal Theme Icons for All Side Navigation Items */
+#sidebar-nav a.nav-item svg,
+#sidebar-nav>div>a.nav-item svg,
+#sidebar-nav>a svg,
+#sidebar-nav button div svg,
+#sidebar-nav button>div:first-child svg,
+#sidebar-nav button svg:first-child:not(:last-child) {
+    color: #00A5B7 !important;
+    stroke: #00A5B7 !important;
+    width: 20px !important;
+    height: 20px !important;
+    stroke-width: 1.9 !important;
+    flex-shrink: 0 !important;
+    transition: all 0.2s ease;
+}
+
+/* Chevron Arrows strictly Parkora Navy & right aligned */
+#sidebar-nav button>svg:last-child,
+#sidebar-nav button svg.transition-transform {
+    width: 14px !important;
+    height: 14px !important;
+    color: #011F5E !important;
+    stroke: #011F5E !important;
+    stroke-width: 2 !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+#sidebar-nav button:hover,
+#sidebar-nav a.nav-item:not(.active):hover,
+#sidebar-nav>div>a.nav-item:not(.active):hover,
+#sidebar-nav>a:not(.active):hover {
+    background-color: #eef9fb !important;
+    color: #00A5B7 !important;
+}
+
+#sidebar-nav button:hover span,
+#sidebar-nav a.nav-item:not(.active):hover span,
+#sidebar-nav>div>a.nav-item:not(.active):hover span,
+#sidebar-nav>a:not(.active):hover span {
+    color: #00A5B7 !important;
+}
+
+#sidebar-nav button:hover>div svg,
+#sidebar-nav a.nav-item:not(.active):hover svg,
+#sidebar-nav>div>a.nav-item:not(.active):hover svg,
+#sidebar-nav>a:not(.active):hover svg {
+    color: #00A5B7 !important;
+    stroke: #00A5B7 !important;
+}
+
+#sidebar-nav button:hover>svg:last-child,
+#sidebar-nav button:hover svg.transition-transform {
+    color: #011F5E !important;
+    stroke: #011F5E !important;
+}
+
+/* Parent accordion opened state */
+#sidebar-nav button.text-white.bg-slate-800\/20,
+#sidebar-nav button[class*="bg-slate-800"] {
+    background-color: transparent !important;
+    color: #011F5E !important;
+    font-weight: 600 !important;
+}
+
+#sidebar-nav button.text-white.bg-slate-800\/20 span,
+#sidebar-nav button[class*="bg-slate-800"] span {
+    color: #011F5E !important;
+}
+
+#sidebar-nav button.text-white.bg-slate-800\/20>div svg,
+#sidebar-nav button[class*="bg-slate-800"]>div svg {
+    color: #00A5B7 !important;
+    stroke: #00A5B7 !important;
+}
+
+#sidebar-nav button.text-white.bg-slate-800\/20>svg,
+#sidebar-nav button[class*="bg-slate-800"]>svg {
+    color: #011F5E !important;
+    stroke: #011F5E !important;
+}
+
+/* Active Dashboard & Active Menu Tabs (Parkora Teal Pill with White Text) */
+#sidebar-nav .nav-item.active,
+#sidebar-nav a.active,
+#sidebar-nav a.bg-\[\#00A5B7\],
+#sidebar-nav div[x-show] a.active,
+#sidebar-nav div[x-show] a.bg-\[\#00A5B7\] {
+    background: linear-gradient(90deg, #008B9B 0%, #00A5B7 55%, #1DB8C8 100%) !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(0, 165, 183, 0.28) !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    text-shadow: none !important;
+}
+
+#sidebar-nav .nav-item.active {
+    font-size: 14px !important;
+    padding: 0.65rem 0.85rem !important;
+}
+
+#sidebar-nav .nav-item.active span,
+#sidebar-nav a.active span,
+#sidebar-nav a.bg-\[\#00A5B7\] span,
+#sidebar-nav div[x-show] a.active span,
+#sidebar-nav div[x-show] a.bg-\[\#00A5B7\] span {
+    color: #ffffff !important;
+}
+
+#sidebar-nav .nav-item.active svg,
+#sidebar-nav a.active svg,
+#sidebar-nav a.bg-\[\#00A5B7\] svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    width: 20px !important;
+    height: 20px !important;
+    stroke-width: 2 !important;
+    filter: none !important;
+}
+
+/* Sub-menu Child Container & Links */
+#sidebar-nav div[x-show] {
+    padding-left: 1.5rem !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+#sidebar-nav div[x-show] a {
+    color: #000000 !important;
+    font-weight: 500 !important;
+    font-size: 15px !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0.45rem 0.65rem !important;
+    display: block !important;
+    white-space: nowrap !important;
+    line-height: 1.35 !important;
+    transition: all 0.15s ease;
+}
+
+#sidebar-nav div[x-show] a:hover:not(.active):not(.bg-\[\#00A5B7\]) {
+    background-color: #eef9fb !important;
+    color: #00A5B7 !important;
+}
+
+/* Active Sub-menu Links */
+#sidebar-nav div[x-show] a.bg-\[\#00A5B7\],
+#sidebar-nav div[x-show] a.active {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    background: linear-gradient(90deg, #008B9B 0%, #00A5B7 55%, #1DB8C8 100%) !important;
+    box-shadow: 0 3px 10px rgba(0, 165, 183, 0.25) !important;
+    border-radius: 8px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Status Badges
+   -------------------------------------------------------------------------- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.badge-success {
+    background-color: #ecfdf5;
+    color: #047857;
+}
+
+.badge-warning {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.badge-danger {
+    background-color: #fef2f2;
+    color: #b91c1c;
+}
+
+.badge-info {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+/* --------------------------------------------------------------------------
+   Animations & Transitions
+   -------------------------------------------------------------------------- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.anim-1 {
+    animation: fadeInUp 0.5s ease 0.05s both;
+}
+
+.anim-2 {
+    animation: fadeInUp 0.5s ease 0.12s both;
+}
+
+.anim-3 {
+    animation: fadeInUp 0.5s ease 0.19s both;
+}
+
+.anim-4 {
+    animation: fadeInUp 0.5s ease 0.26s both;
+}
+
+.anim-5 {
+    animation: fadeInUp 0.5s ease 0.33s both;
+}
+
+.anim-6 {
+    animation: fadeInUp 0.5s ease 0.40s both;
+}
+
+.anim-7 {
+    animation: fadeInUp 0.5s ease 0.47s both;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   Dashboard Components & Widgets
+   -------------------------------------------------------------------------- */
+.kpi-card {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+}
+
+.table-row:hover {
+    background: #f8fafc;
+}
+
+.sparkline-path {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: drawLine 1.4s ease forwards;
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.badge-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.badge-ongoing {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.badge-completed {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.badge-upcoming {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.badge-on-hold {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.badge-pending {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.badge-approved {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.progress-bar {
+    height: 4px;
+    border-radius: 9999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #00A5B7, #33C2D1);
+    transition: width 1s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Modals & Popups
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+    background-color: rgba(15, 23, 42, 0.75) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Ensure fixed modal overlays are completely flush with the viewport and never pushed down by parent space-y-* margins */
+.fixed.inset-0,
+div[class*="fixed"][class*="inset-0"] {
+    margin: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+}
+
+
+
+.sticky.top-0.z-30.flex.h-16.shrink-0.items-center.justify-between.gap-4.border-b.border-slate-200.bg-white.px-6.shadow-sm {
+    background: white;
+}
+
+.text-xs.text-slate-400.new-sign.hover\:text-primary-600.font-bold.uppercase.tracking-wider.transition-colors {
+    color: black;
+}
+
+.text-\[9px\].font-semibold.text-slate-400.new-sign.uppercase.tracking-wide {
+    color: black;
+}
+
+.text-xs.font-bold.text-slate-900.leading-tight {
+    color: black;
+}
+
+
+
+/* login page */
+.absolute.inset-0.overflow-hidden.pointer-events-none {
+    background: transparent;
+}
+
+.w-full.bg-slate-900\/80.border.border-slate-800.p-8.rounded-2xl.shadow-2xl.backdrop-blur-2xl {
+    background: black !important;
+}
+
+
+.w-full.md\:w-\[260px\].h-\[170px\].rounded-xl.overflow-hidden.relative.flex-shrink-0.bg-slate-100.border.border-slate-150.shadow-inner {
+    border-color: white;
+}
+
+
+.absolute.top-4.right-4.border.font-bold.uppercase.bg-indigo-650.text-white.border-indigo-500\/30.backdrop-blur-md.text-\[9px\].tracking-wider.px-2\.5.py-1.rounded-full.shadow-sm {
+    background: rgb(0 165 183 / var(--tw-bg-opacity, 1));
+}
+
+.w-full.py-2\.5.bg-indigo-600.hover\:bg-indigo-700.text-white.rounded-xl.text-xs.font-bold.transition.shadow-md.shadow-indigo-650\/10.tracking-wide.uppercase {
+    background: rgb(0 165 183 / var(--tw-bg-opacity, 1));
+}
+
+.w-full.py-2\.5.bg-slate-900.hover\:bg-slate-850.text-white.rounded-xl.text-xs.font-bold.transition.uppercase.tracking-wider {
+    background: rgb(1 31 94 / var(--tw-bg-opacity, 1));
+}
+
+td.border.text-slate-900.font-extrabold.text-\[11px\].uppercase.bg-\[\#00A5B7\]\/10.select-none {
+    border: 2px solid #00A5B7;
+}
+
+.w-full.max-w-4xl.bg-white.rounded-2xl.shadow-2xl.overflow-hidden.animate-fade-in-up.modal-widthincrease {
+    max-width: 75%;
+    position: relative;
+    left: 122px;
+}
+
+.w-full.max-w-2xl.bg-white.rounded-2xl.shadow-2xl.overflow-hidden.animate-fade-in-up.modal-widthcancel {
+    max-width: 55%;
+    position: relative;
+    left: 122px;
+}
+
+.w-full.max-w-2xl.bg-white.rounded-2xl.shadow-2xl.overflow-hidden.animate-fade-in-up.modal-widthexchange {
+    max-width: 55%;
+    position: relative;
+    left: 122px;
+}
+
+/* --------------------------------------------------------------------------
+   Unified Filter & Dropdown Theme Styling (Grey Border Idle, Gold Theme Focus/Open)
+   -------------------------------------------------------------------------- */
+select,
+input[type="text"],
+input[type="date"],
+input[type="number"],
+input[type="email"],
+input[type="search"],
+textarea {
+    accent-color: #00A5B7 !important;
+}
+
+/* Eliminate browser default blue focus outline and replace with theme gold */
+select:focus,
+select:focus-visible,
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="search"]:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: #00A5B7 !important;
+    box-shadow: 0 0 0 3px rgba(0, 165, 183, 0.18) !important;
+}
+
+/* Standardized Filter Dropdown Select Elements */
+select.filter-select,
+.filter-dropdown select,
+.filter-panel select {
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+    color: #1e293b;
+    transition: all 0.2s ease-in-out;
+}
+
+select.filter-select:hover,
+.filter-dropdown select:hover,
+.filter-panel select:hover {
+    background-color: #ffffff;
+    border-color: rgba(0, 165, 183, 0.6);
+}
+
+select.filter-select:focus,
+.filter-dropdown select:focus,
+.filter-panel select:focus {
+    background-color: #ffffff;
+    border-color: #00A5B7 !important;
+    box-shadow: 0 0 0 3px rgba(0, 165, 183, 0.2) !important;
+}
+
+/* Dropdown Option Highlights */
+select option:checked {
+    background: linear-gradient(0deg, #00A5B7 0%, #00A5B7 100%) !important;
+    background-color: #00A5B7 !important;
+    color: #ffffff !important;
+}
+
+select option:hover {
+    background-color: rgba(0, 165, 183, 0.15) !important;
+    color: #006E7A !important;
+}
+
+/* --------------------------------------------------------------------------
+   Global ERP Modal Backdrops & Overlays - Guaranteed Z-Index Stacking
+   -------------------------------------------------------------------------- */
+.fixed.inset-0[x-show],
+.fixed.inset-0[style*="rgba(10, 15, 29"],
+.erp-modal-backdrop,
+.erp-modal-overlay {
+    z-index: 99999 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Customer Refund Modal Styling (Screenshot Replica Guaranteed)
+   -------------------------------------------------------------------------- */
+.cust-refund-modal-backdrop {
+    background-color: rgba(15, 23, 42, 0.7) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+}
+
+.cust-refund-dialog {
+    background-color: #f1f5f9 !important;
+    border: none !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35) !important;
+}
+
+.cust-refund-teal-header {
+    background-color: #184e68 !important;
+    color: #ffffff !important;
+}
+
+.cust-refund-card-customer {
+    background-color: #f0f7ff !important;
+    border: 1px solid #bfdbfe !important;
+}
+
+.cust-refund-card-paid {
+    background-color: #ecfdf5 !important;
+    border: 1px solid #a7f3d0 !important;
+}
+
+.cust-refund-card-refunds {
+    background-color: #fffbeb !important;
+    border: 1px solid #fde68a !important;
+}
+
+.cust-refund-card-remaining {
+    background-color: #faf5ff !important;
+    border: 1px solid #ddd6fe !important;
+}
+
+.cust-refund-emerald-highlight {
+    background-color: #ecfdf5 !important;
+    border: 1px solid #6ee7b7 !important;
+    color: #065f46 !important;
+}
+
+.cust-refund-btn-confirm {
+    background-color: #184e68 !important;
+    color: #ffffff !important;
+}
+
+.cust-refund-btn-confirm:hover {
+    background-color: #123e54 !important;
+}
