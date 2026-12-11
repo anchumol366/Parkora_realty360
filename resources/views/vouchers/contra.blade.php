@@ -717,7 +717,7 @@
                 <!-- ARRANGE TABLE (CLEAN BORDERS, NO THEME COLOR, PROPER DR/CR STRUCTURE) -->
                 <div class="border border-slate-200 rounded-xl overflow-hidden shadow-2xs bg-white">
                     <table class="w-full text-left border-collapse text-xs">
-                        <thead class="bg-slate-800 text-white uppercase text-[10px] font-extrabold tracking-wider border-b border-slate-700">
+                        <thead class="erp-table-header text-white uppercase text-[10px] font-extrabold tracking-wider border-b">
                             <tr>
                                 <th class="px-3.5 py-3 text-center w-14 border-r border-slate-700">Type</th>
                                 <th class="px-4 py-3 text-left border-r border-slate-700">Account Head / Ledger</th>

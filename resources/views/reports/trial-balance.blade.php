@@ -134,7 +134,7 @@
         vertical-align: middle !important;
     }
     thead th, th {
-        background-color: #17365D !important;
+        background-color: var(--erp-table-header-bg, #00A5B7) !important;
         color: #ffffff !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;

@@ -168,7 +168,7 @@
                             </div>
                             
                             <!-- Bottom Bar: Equity Share & Record Payout Action -->
-                            <div class="pt-3.5 flex items-center justify-between mt-auto erp-table-header bg-[#011F5E] border-t border-[#011645] -mx-5 -mb-5 px-5 py-3 shadow-inner">
+                            <div class="pt-3.5 flex items-center justify-between mt-auto bg-[#011F5E] border-t border-[#011645] -mx-5 -mb-5 px-5 py-3 shadow-inner">
                                 <div class="flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-[#e5c963]"></span>
                                     <span class="text-[10px] font-bold uppercase tracking-wider text-white">Equity Share:</span>

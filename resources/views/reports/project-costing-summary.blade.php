@@ -84,7 +84,7 @@
 
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
-                <thead class="bg-gradient-to-r from-[#00A5B7] via-[#b89635] to-[#00A5B7] text-white border-b-2 border-[#008B9B] text-[10px] font-black uppercase tracking-widest sticky top-0 z-10 shadow-xs">
+                <thead class="erp-table-header text-white border-b-2 text-[10px] font-black uppercase tracking-widest sticky top-0 z-10 shadow-xs">
                     <tr>
                         <th class="px-3 py-3.5 text-left text-white font-extrabold">PROJECT</th>
                         <th class="px-3 py-3.5 text-right text-white font-extrabold">ACTUAL REVENUE</th>

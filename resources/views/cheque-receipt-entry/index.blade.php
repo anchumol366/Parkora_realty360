@@ -69,9 +69,9 @@
         font-weight: 800 !important;
         padding: 5px 4px !important;
         letter-spacing: 0.05em !important;
-        background-color: #011F5E !important;
+        background-color: var(--erp-table-header-bg, #00A5B7) !important;
         color: #ffffff !important;
-        border: 1px solid #011645 !important;
+        border: 1px solid var(--erp-table-header-border, #008B9B) !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }

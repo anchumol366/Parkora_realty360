@@ -562,7 +562,7 @@
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
-                    <thead class="bg-slate-900 text-white border-b border-slate-800 text-[9.5px] font-black uppercase tracking-wider">
+                    <thead class="erp-table-header text-white border-b text-[9.5px] font-black uppercase tracking-wider">
                         <tr>
                             <th class="px-3 py-3 text-left w-[95px]">DATE</th>
                             <th class="px-3 py-3 text-left w-[150px]">CONTRACTOR</th>
@@ -631,7 +631,7 @@
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
-                    <thead class="bg-[#2a2415] text-white text-[9.5px] font-black uppercase tracking-wider">
+                    <thead class="erp-table-header text-white text-[9.5px] font-black uppercase tracking-wider">
                         <tr>
                             <th class="px-4 py-3">CONTRACTOR NAME / ACCOUNT CODE</th>
                             <th class="px-4 py-3">TAX & LEGAL IDS</th>

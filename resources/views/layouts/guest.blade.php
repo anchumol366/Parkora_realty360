@@ -6,7 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Parkora Realty 360') }} - Portal</title>
+        <title>Parkora Realty 360 - Portal</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
         <!-- Styles -->
         <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=2.0">
-        <link rel="stylesheet" href="{{ asset('css/tabasco.css') }}?v=52.0">
+        <link rel="stylesheet" href="{{ asset('css/tabasco.css') }}?v=53.0">
         <script src="https://unpkg.com/lucide@latest"></script>
 
         <style>

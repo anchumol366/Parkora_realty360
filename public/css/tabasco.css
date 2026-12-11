@@ -23,12 +23,12 @@
     --theme-text-dark: #011F5E;
 
     /* 🎨 Table Headers Theme */
-    --erp-table-header-bg: #011F5E;
+    --erp-table-header-bg: #00A5B7;
     --erp-table-header-text: #ffffff;
-    --erp-table-header-border: #011645;
-    --sales-desk-table-header-bg: #011F5E;
+    --erp-table-header-border: #008B9B;
+    --sales-desk-table-header-bg: #00A5B7;
     --sales-desk-table-header-text: #ffffff;
-    --sales-desk-table-header-border: #011645;
+    --sales-desk-table-header-border: #008B9B;
 
     /* 🎨 Input & Component Borders */
     --erp-border-idle: #cbd5e1;

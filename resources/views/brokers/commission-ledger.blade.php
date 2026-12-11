@@ -178,12 +178,12 @@
     table.ledger-print-table thead th,
     thead.erp-table-header th,
     .erp-table-header {
-        background-color: #011F5E !important;
+        background-color: var(--erp-table-header-bg, #00A5B7) !important;
         color: #ffffff !important;
         font-size: 6.8pt !important;
         font-weight: 800 !important;
         padding: 7px 5px !important;
-        border: 0.5pt solid #011645 !important;
+        border: 0.5pt solid var(--erp-table-header-border, #008B9B) !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
         letter-spacing: 0.25px !important;

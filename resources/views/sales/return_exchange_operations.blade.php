@@ -3106,7 +3106,7 @@
                                 <span>Refund Payment History</span>
                             </div>
                             <table class="w-full text-xs">
-                                <thead class="bg-slate-800 text-white uppercase text-[10px] font-extrabold tracking-wider">
+                                <thead class="erp-table-header text-white uppercase text-[10px] font-extrabold tracking-wider">
                                     <tr>
                                         <th class="px-3 py-2.5 text-left">#</th>
                                         <th class="px-3 py-2.5 text-left">Date</th>
@@ -3271,7 +3271,7 @@
                     <div class="lg:col-span-5 bg-white rounded-2xl overflow-hidden shadow-2xs flex flex-col justify-between"
                          style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px;">
                         <div class="px-4 py-3 flex items-center gap-2.5 font-bold text-sm tracking-wide text-white sales-desk-table-header erp-table-header"
-                             style="background-color: #011F5E !important; color: #ffffff !important;">
+                             style="background-color: var(--erp-table-header-bg, #00A5B7) !important; color: #ffffff !important;">
                             <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                             <span>Refund Calculation</span>
                         </div>
@@ -3350,7 +3350,7 @@
                     <div class="lg:col-span-7 bg-white rounded-2xl overflow-hidden shadow-2xs"
                          style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px;">
                         <div class="px-4 py-3 flex items-center gap-2.5 font-bold text-sm tracking-wide text-white sales-desk-table-header erp-table-header"
-                             style="background-color: #011F5E !important; color: #ffffff !important;">
+                             style="background-color: var(--erp-table-header-bg, #00A5B7) !important; color: #ffffff !important;">
                             <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                             <span>Bank & Refund Details</span>
                         </div>
@@ -3471,7 +3471,7 @@
                 <div class="bg-white rounded-2xl overflow-hidden shadow-2xs"
                      style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px;">
                     <div class="px-4 py-2.5 flex items-center justify-between text-white sales-desk-table-header erp-table-header"
-                         style="background-color: #011F5E !important; color: #ffffff !important;">
+                         style="background-color: var(--erp-table-header-bg, #00A5B7) !important; color: #ffffff !important;">
                         <div class="flex items-center gap-2 font-bold text-sm tracking-wide">
                             <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <span>Recent Refunds</span>
@@ -3486,8 +3486,8 @@
                     <div class="overflow-x-auto max-h-48 overflow-y-auto">
                         <table class="w-full text-left text-xs border-collapse">
                             <thead class="sales-desk-table-header erp-table-header font-bold uppercase text-[10px] tracking-wider sticky top-0"
-                                   style="background-color: #011F5E !important; color: #ffffff !important; border-bottom: 1px solid #011645;">
-                                <tr class="sales-desk-table-header" style="background-color: #011F5E !important; color: #ffffff !important;">
+                                   style="background-color: var(--erp-table-header-bg, #00A5B7) !important; color: #ffffff !important; border-bottom: 1px solid var(--erp-table-header-border, #008B9B);">
+                                <tr class="sales-desk-table-header" style="background-color: var(--erp-table-header-bg, #00A5B7) !important; color: #ffffff !important;">
                                     <th class="px-4 py-2.5 text-center w-12 sales-desk-table-header" style="color: #ffffff !important;">#</th>
                                     <th class="px-4 py-2.5 sales-desk-table-header" style="color: #ffffff !important;">Refund Date</th>
                                     <th class="px-4 py-2.5 sales-desk-table-header" style="color: #ffffff !important;">Customer</th>

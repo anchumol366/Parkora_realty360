@@ -71,7 +71,7 @@
         font-weight: 800 !important;
         padding: 6px 5px !important;
         letter-spacing: 0.05em !important;
-        background-color: #011F5E !important;
+        background-color: var(--erp-table-header-bg, #00A5B7) !important;
         color: #ffffff !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
