@@ -147,4 +147,20 @@ class User extends Authenticatable
 
         return false;
     }
+
+    /**
+     * Check if user can view unit drawer details across Unit Master, Availability Grid, Partner Management, and Availability Report.
+     */
+    public function canViewUnitDetails(): bool
+    {
+        if ($this->canAccessAnySubModule(['units.manage', 'unit-matrix.view', 'partners.manage', 'reports.availability'])) {
+            return true;
+        }
+
+        try {
+            return $this->hasPermissionTo('units.view') || $this->hasPermissionTo('units.manage');
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
 }

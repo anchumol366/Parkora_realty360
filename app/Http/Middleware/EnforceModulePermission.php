@@ -74,6 +74,22 @@ class EnforceModulePermission
             ], 403);
         }
 
+        // 4b. Unit JSON drawer endpoint is shared across Unit Master, Availability Grid, Partner Management, and Availability Report
+        if ($routeName === 'units.json') {
+            if ($user->canViewUnitDetails()) {
+                return $next($request);
+            }
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Access denied. You do not have permission to view unit details.'
+                ], 403);
+            }
+            return response()->view('errors.403', [
+                'message' => 'Access denied. You do not have permission to view unit details.'
+            ], 403);
+        }
+
         // 5. Match current request to an ERP Sub-Module
         $subModule = $this->resolveSubModuleForRequest($request);
 

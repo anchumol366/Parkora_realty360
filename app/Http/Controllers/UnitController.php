@@ -334,11 +334,12 @@ class UnitController extends Controller
 
     public function showJson(Unit $unit): JsonResponse
     {
-        if (!Auth::user()->hasPermissionTo('units.view')) {
+        $user = Auth::user();
+        if (!$user || !$user->canViewUnitDetails()) {
             return response()->json(['error' => 'Unauthorized'], 403);
         }
 
-        $unit->load(['unitType', 'floor', 'rateLogs.user', 'statusLogs.user', 'booking.customer', 'sale.customer']);
+        $unit->load(['unitType', 'floor', 'rateLogs.user', 'statusLogs.user', 'booking.customer', 'sale.customer', 'saleUnits.sale.customer']);
 
         // Determine allowed transitions
         $allowed = [];
