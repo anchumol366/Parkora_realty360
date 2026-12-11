@@ -144,7 +144,7 @@
 
         <!-- 🏗️ Projects & Configuration -->
         @if(auth()->user()->canAccessAnySubModule(['projects.manage', 'units.manage', 'partners.manage']))
-        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Projects & Configuration</p>
+        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Projects & Setup</p>
         
         <div x-data="{ openProjects: {{ Request::routeIs('projects.*') || Request::routeIs('units.*') || Request::routeIs('partners.*') ? 'true' : 'false' }} }" class="space-y-1">
             <button @click="openProjects = !openProjects" class="w-full text-left flex items-center justify-between px-2 py-2 text-xs font-semibold rounded-lg hover:text-primary-300 hover:bg-slate-800/30 transition-all {{ Request::routeIs('projects.*') || Request::routeIs('units.*') || Request::routeIs('partners.*') ? 'text-white bg-slate-800/20' : 'text-white/90' }}">
@@ -152,7 +152,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2M5 21H3m16 0h-3.5M9 7h1m5 0h1M9 11h1m5 0h1M9 15h1m5 0h1M9 19h1m5 0h1"/>
                     </svg>
-                    <span>Project Masters</span>
+                    <span>Projects & Units</span>
                 </div>
                 <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" :class="openProjects ? 'transform rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -161,17 +161,17 @@
             <div x-show="openProjects" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('projects.manage'))
                 <a href="{{ route('projects.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('projects.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Projects
+                    All Projects
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('units.manage'))
                 <a href="{{ route('units.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('units.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Unit Master
+                    Units
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('partners.manage'))
                 <a href="{{ route('partners.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('partners.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Partner Management
+                    Partners
                 </a>
                 @endif
             </div>
@@ -180,7 +180,7 @@
 
         <!-- 🏠 Sales & Property Management -->
         @if(auth()->user()->canAccessAnySubModule(['sales.create', 'sales.view', 'rate-revision.view', 'unit-matrix.view', 'sales.return', 'sales.exchange', 'reports.sales_return', 'reports.exchange', 'cancellation.additional']))
-        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Sales & Booking</p>
+        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Sales & Bookings</p>
         
         @if(auth()->user()->canAccessAnySubModule(['sales.create', 'sales.view', 'rate-revision.view', 'unit-matrix.view']))
         <div x-data="{ openSalesProperty: {{ Request::routeIs('sales.*') && request('tab') !== 'sale-return' && request('tab') !== 'exchange' || (Request::routeIs('reports.availability')) || Request::routeIs('cancellation-additional-work.*') ? 'true' : 'false' }} }" class="space-y-1">
@@ -189,7 +189,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                     </svg>
-                    <span>Sales Desk</span>
+                    <span>Sales</span>
                 </div>
                 <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" :class="openSalesProperty ? 'transform rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -198,7 +198,7 @@
             <div x-show="openSalesProperty" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('sales.create'))
                 <a href="{{ route('sales.index', ['action' => 'add']) }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('sales.index') && request('action') === 'add' ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    New Booking
+                    New Sale
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('sales.view'))
@@ -208,12 +208,12 @@
                 @endif
                 @if(auth()->user()->canViewModule('rate-revision.view'))
                 <a href="{{ route('rate-revision.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('rate-revision.index') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Unit Rate History
+                    Rate Revisions
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('unit-matrix.view'))
                 <a href="{{ route('unit-matrix.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('unit-matrix.index') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Availability Grid
+                    Unit Availability
                 </a>
                 @endif
             </div>
@@ -228,7 +228,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
                     </svg>
-                    <span>Returns & Cancellations</span>
+                    <span>Returns & Transfers</span>
                 </div>
                 <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" :class="openTransfer ? 'transform rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -237,17 +237,17 @@
             <div x-show="openTransfer" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('sales.return'))
                 <a href="{{ route('sales.index', ['tab'=>'sale-return']) }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ request('tab') === 'sale-return' ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Sales Return
+                    Sales Returns
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('sales.exchange'))
                 <a href="{{ route('sales.index', ['tab'=>'exchange']) }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ request('tab') === 'exchange' ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Unit Exchange
+                    Unit Exchanges
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('reports.sales_return'))
                 <a href="{{ route('reports.sales_return') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('reports.sales_return') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Cancel Report
+                    Cancellation Report
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('reports.exchange'))
@@ -257,7 +257,7 @@
                 @endif
                 @if(auth()->user()->canViewModule('cancellation.additional'))
                 <a href="{{ route('cancellation-additional-work.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('cancellation-additional-work.index') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Additional Billing
+                    Extra Charges
                 </a>
                 @endif
             </div>
@@ -267,7 +267,7 @@
 
         <!-- 💳 Customer Management & Collections -->
         @if(auth()->user()->canAccessAnySubModule(['customers.manage', 'customers.ledger', 'emi.schedules', 'cheque.entry', 'cheque.realize', 'reports.collections']))
-        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Customer & Collections</p>
+        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Customers & Collections</p>
         
         <div x-data="{ openCustomerColls: {{ Request::routeIs('customers.*') || Request::routeIs('reports.customer_ledger') || Request::routeIs('receipt-management.*') || Request::routeIs('receipts.allocated-to-others') || Request::routeIs('emi-collections.*') || Request::routeIs('reports.emi_collections') || Request::routeIs('cheque-realization.*') ? 'true' : 'false' }} }" class="space-y-1">
             <button @click="openCustomerColls = !openCustomerColls" class="w-full text-left flex items-center justify-between px-2 py-2 text-xs font-semibold rounded-lg hover:text-primary-300 hover:bg-slate-800/30 transition-all {{ Request::routeIs('customers.*') || Request::routeIs('reports.customer_ledger') || Request::routeIs('receipt-management.*') || Request::routeIs('receipts.allocated-to-others') || Request::routeIs('emi-collections.*') || Request::routeIs('reports.emi_collections') || Request::routeIs('cheque-realization.*') ? 'text-white bg-slate-800/20' : 'text-white/90' }}">
@@ -275,7 +275,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
                     </svg>
-                    <span>Customer Portal</span>
+                    <span>Customers</span>
                 </div>
                 <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" :class="openCustomerColls ? 'transform rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -284,7 +284,7 @@
             <div x-show="openCustomerColls" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('customers.manage'))
                 <a href="{{ route('customers.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('customers.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Customer Directory
+                    All Customers
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('customers.ledger'))
@@ -294,7 +294,7 @@
                 @endif
                 @if(auth()->user()->canViewModule('emi.schedules'))
                 <a href="{{ route('emi-collections.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('emi-collections.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Payment Milestone
+                    Payment Schedules
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('cheque.entry'))
@@ -304,12 +304,12 @@
                 @endif
                 @if(auth()->user()->canViewModule('cheque.realize'))
                 <a href="{{ route('cheque-realization.queue') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('cheque-realization.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Cheque Realization
+                    Cheque Clearing
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('reports.collections'))
                 <a href="{{ route('reports.collection_forecast') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('reports.collection_forecast') || Request::routeIs('emi-collections.outstanding') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Collection Insights
+                    Collection Forecast
                 </a>
                 @endif
             </div>
@@ -318,7 +318,7 @@
 
         <!-- 🛠️ Contractor Operations (RA Bills) -->
         @if(auth()->user()->canAccessAnySubModule(['contractors.manage', 'ra-bills.create', 'ra-bills.verify', 'ra-bills.payout', 'ra-bills.ledger', 'brokers.manage', 'brokers.ledger', 'brokers.payout', 'petty-cash.categories', 'petty-cash.contra', 'petty-cash.daily', 'petty-cash.report', 'dms.view', 'dms.upload', 'dms.categories', 'dms.types', 'site-expense.categories', 'site-expense.view', 'site-expense.payout', 'vendors.manage']))
-        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Contractor Operations</p>
+        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Operations & Expenses</p>
 
         @if(auth()->user()->canAccessAnySubModule(['contractors.manage', 'ra-bills.create', 'ra-bills.verify', 'ra-bills.payout', 'ra-bills.ledger']))
         <div x-data="{ 
@@ -334,7 +334,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                     </svg>
-                    <span>Contractor Desk</span>
+                    <span>Contractors</span>
                 </div>
                 <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" :class="openContractors ? 'transform rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -343,7 +343,7 @@
             <div x-show="openContractors" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('contractors.manage'))
                 <a href="{{ route('contractors.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('contractors.*') || Request::routeIs('suppliers.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Contractor
+                    All Contractors
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('ra-bills.create'))
@@ -364,13 +364,13 @@
                     @endif
                     :class="(!isNewRaBillModalOpen && {{ Request::routeIs('expenses.ra-bills.verification') || Request::routeIs('expenses.ra-bills.index') ? 'true' : 'false' }}) ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white'"
                     class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200">
-                    RA Bill Verification
+                    Verify RA Bills
                 </a>
                 @endif
 
                 @if(auth()->user()->canViewModule('ra-bills.payout'))
                 <a href="{{ route('expenses.ra-bills.payment-release') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('expenses.ra-bills.payment-release') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Contractor Payout
+                    Contractor Payouts
                 </a>
                 @endif
 
@@ -391,7 +391,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                     </svg>
-                    <span>Brokerage</span>
+                    <span>Brokers</span>
                 </div>
                 <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" :class="openBrokers ? 'transform rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -400,17 +400,17 @@
             <div x-show="openBrokers" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('brokers.manage'))
                 <a href="{{ route('brokers.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('brokers.index') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Broker Master
+                    All Brokers
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('brokers.ledger'))
                 <a href="{{ route('brokers.commission-ledger') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('brokers.commission-ledger') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                   Broker Ledger
+                   Commission Ledger
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('brokers.payout'))
                 <a href="{{ route('brokers.payable-report') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('brokers.payable-report') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Broker Payout
+                    Broker Payouts
                 </a>
                 @endif
             </div>
@@ -434,7 +434,7 @@
             <div x-show="openPettyCash" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('petty-cash.categories'))
                 <a href="{{ route('categories.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('categories.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Categories
+                    Expense Categories
                 </a>
                 @endif
                 
@@ -445,7 +445,7 @@
                 @endif
                 @if(auth()->user()->canViewModule('petty-cash.daily'))
                 <a href="{{ route('petty-cash.daily-site-expenses') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('petty-cash.daily-site-expenses') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Daily Expense
+                    Daily Expenses
                 </a>
                 @endif
 
@@ -469,14 +469,14 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
-                    <span>Document Management</span>
+                    <span>Documents</span>
                 </div>
                 <svg :class="openDMS ? 'rotate-90' : ''" class="w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
             <div x-show="openDMS" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('dms.view'))
                 <a href="{{ route('dms.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('dms.index') && !request('upload') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Document Repository
+                    All Documents
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('dms.upload'))
@@ -490,7 +490,7 @@
                 @endif
                 @if(auth()->user()->canViewModule('dms.categories'))
                 <a href="{{ route('dms.categories.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('dms.categories.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Document Categories
+                    Categories
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('dms.types'))
@@ -510,7 +510,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
                     </svg>
-                    <span>Site Expense</span>
+                    <span>Site Expenses</span>
                 </div>
                 <svg :class="openSiteExpensesMenu ? 'rotate-90' : ''" class="w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
@@ -522,17 +522,17 @@
                 @endif
                 @if(auth()->user()->canViewModule('site-expense.view'))
                 <a href="{{ route('site-expenses.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('site-expenses.index') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Site Expense
+                    Expense Entries
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('site-expense.payout'))
                 <a href="{{ route('site-expenses.payment-release') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('site-expenses.payment-release') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Expense Payout
+                    Vendor Payouts
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('vendors.manage'))
                 <a href="{{ route('vendors.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('vendors.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Vendor Master
+                    All Vendors
                 </a>
                 @endif
                 <!-- <a href="{{ route('reports.vendor_aging') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('reports.vendor_aging') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
@@ -545,7 +545,7 @@
 
         <!-- 💰 Project Profitability & Costing -->
         @if(auth()->user()->canAccessAnySubModule(['partners.contributions', 'partners.ledger', 'partners.payout', 'reports.margins', 'company-bank.manage', 'treasury.dashboard', 'treasury.report', 'vouchers.contra', 'coa.manage', 'voucher-types.manage', 'reports.trial_balance', 'reports.profit_loss', 'reports.balance_sheet', 'reports.gst', 'office_rent.manage']))
-        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Finance & Analytics</p>
+        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Finance & Accounts</p>
         
         @if(auth()->user()->canAccessAnySubModule(['partners.contributions', 'partners.ledger', 'partners.payout', 'reports.margins']))
         <div x-data="{ openProfitability: {{ Request::routeIs('partner-contributions.*') || Request::routeIs('reports.partner_statements') || Request::routeIs('reports.partner_outflow_ledger') || Request::routeIs('reports.project_costing_summary') || Request::routeIs('reports.revenue_cost_breakdown') || Request::routeIs('reports.project_margin_analysis') ? 'true' : 'false' }} }" class="space-y-1">
@@ -555,7 +555,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
                     </svg>
-                    <span>Project Profitability</span>
+                    <span>Profitability</span>
                 </div>
                 <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" :class="openProfitability ? 'transform rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -564,7 +564,7 @@
             <div x-show="openProfitability" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('partners.contributions'))
                 <a href="{{ route('partner-contributions.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('partner-contributions.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Partner Contribution
+                    Partner Capital
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('partners.ledger'))
@@ -574,12 +574,12 @@
                 @endif
                 @if(auth()->user()->canViewModule('partners.payout'))
                 <a href="{{ route('reports.partner_statements') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('reports.partner_statements') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Partner Payout
+                    Partner Payouts
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('reports.margins'))
                 <a href="{{ route('reports.project_margin_analysis') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('reports.project_margin_analysis') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Project Margin Analysis
+                    Margin Analysis
                 </a>
                 @endif
             </div>
@@ -603,12 +603,12 @@
             <div x-show="openTreasury" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('company-bank.manage'))
                 <a href="{{ route('company-bank-accounts.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('company-bank-accounts.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold active' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Company Bank
+                    Bank Accounts
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('treasury.dashboard'))
                 <a href="{{ route('treasury.dashboard') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('treasury.dashboard') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Treasury Dashboard
+                    Treasury Overview
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('treasury.report'))
@@ -621,7 +621,7 @@
                 </a> -->
                 @if(auth()->user()->canViewModule('vouchers.contra'))
                 <a href="{{ route('vouchers.contra.create') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('vouchers.contra.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Contra Transfers
+                    Bank Transfers
                 </a>
                 @endif
             </div>
@@ -636,7 +636,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
                     </svg>
-                    <span>Accounting Reports</span>
+                    <span>Accounts & Reports</span>
                 </div>
                 <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" :class="openAccounting ? 'transform rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -696,7 +696,7 @@
 
         <!-- 💸 Loans & Debt Servicing -->
         @if(auth()->user()->canAccessAnySubModule(['bank.manage', 'loans.manage', 'loans.reports']))
-        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Loans & Debt Servicing</p>
+        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Loans & Banking</p>
         
         <div x-data="{ openLoansDebt: {{ Request::routeIs('loans.index') || Request::routeIs('loans.schedule') || Request::routeIs('loans.reports') || Request::routeIs('loan-disbursals.*') || Request::routeIs('bank.*') ? 'true' : 'false' }} }" class="space-y-1 mt-2">
             <button @click="openLoansDebt = !openLoansDebt" class="w-full text-left flex items-center justify-between px-2 py-2 text-xs font-semibold rounded-lg hover:text-primary-300 hover:bg-slate-800/30 transition-all {{ Request::routeIs('loans.index') || Request::routeIs('loans.schedule') || Request::routeIs('loans.reports') || Request::routeIs('loan-disbursals.*') || Request::routeIs('bank.*') ? 'text-white bg-slate-800/20' : 'text-white/90' }}">
@@ -704,7 +704,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
-                    <span>Loans & Debts</span>
+                    <span>Company Loans</span>
                 </div>
                 <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" :class="openLoansDebt ? 'transform rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -713,17 +713,17 @@
             <div x-show="openLoansDebt" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('bank.manage'))
                 <a href="{{ route('bank.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('bank.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Bank Master
+                    Lender Banks
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('loans.manage'))
                 <a href="{{ route('loans.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('loans.index') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Company Loans
+                    Loan Accounts
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('loans.reports'))
                 <a href="{{ route('loans.reports') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('loans.reports') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Loan Outstanding Summary
+                    Loan Summary
                 </a>
                 @endif
             </div>
@@ -771,7 +771,7 @@
 
         <!-- 👥 Human Capital -->
         @if(auth()->user()->canAccessAnySubModule(['employees.manage', 'payroll.financial_period', 'payroll.leave_quota', 'payroll.salary_head', 'payroll.salary', 'payroll.salary_report', 'payroll.components']))
-        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Human Capital</p>
+        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">HR & Payroll</p>
         @if(auth()->user()->canViewModule('employees.manage'))
         <a href="{{ route('employees.index') }}" class="flex items-center gap-2 px-2 py-2 text-xs font-semibold rounded-lg transition-all duration-200 {{ Request::routeIs('employees.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/90 hover:text-primary-300 hover:bg-slate-800/30' }}">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -798,32 +798,32 @@
             <div x-show="openPayroll" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('payroll.financial_period'))
                 <a href="{{ route('payroll.financial-period.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('payroll.financial-period.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Financial Period
+                    Pay Periods
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('payroll.leave_quota'))
                 <a href="{{ route('payroll.leave-quota.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('payroll.leave-quota.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Leave Quota
+                    Leave Quotas
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('payroll.salary_head'))
                 <a href="{{ route('payroll.salary-head.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('payroll.salary-head.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Salary Head
+                    Salary Heads
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('payroll.salary'))
                 <a href="{{ route('payroll.salary.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('payroll.salary.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Salary
+                    Process Salary
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('payroll.salary_report'))
                 <a href="{{ route('payroll.salary-report.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('payroll.salary-report.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Salary Report
+                    Salary Reports
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('payroll.components'))
                 <a href="{{ route('payroll.components.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('payroll.components.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Allowance &amp; Deduction
+                    Pay Components
                 </a>
                 @endif
             </div>
@@ -833,7 +833,7 @@
 
         <!-- ⚙️ System Settings & Administration -->
         @if(auth()->user()->canAccessAnySubModule(['engineers.manage', 'cheque-statuses.manage', 'floors.manage', 'unit-types.manage', 'users.manage', 'roles.manage', 'modules.manage', 'activity_logs.manage', 'lock-in-period.manage']))
-        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Administration</p>
+        <p class="px-2 pt-3 pb-0.5 text-[9.5px] font-bold text-white/60 uppercase tracking-wider">Settings & Admin</p>
         
         <!-- Master Configuration -->
         @if(auth()->user()->canAccessAnySubModule(['engineers.manage', 'cheque-statuses.manage', 'floors.manage', 'unit-types.manage']))
@@ -843,7 +843,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                     </svg>
-                    <span>Master</span>
+                    <span>Master Setup</span>
                 </div>
                 <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" :class="openMaster ? 'transform rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -852,7 +852,7 @@
             <div x-show="openMaster" x-transition.opacity class="pl-3 space-y-0.5" style="display: none;">
                 @if(auth()->user()->canViewModule('engineers.manage'))
                 <a href="{{ route('engineers.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('engineers.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Engineer
+                    Engineers
                 </a>
                 @endif
                 <!-- <a href="{{ route('company-bank-accounts.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('company-bank-accounts.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold active' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
@@ -860,17 +860,17 @@
                 </a> -->
                 @if(auth()->user()->canViewModule('cheque-statuses.manage'))
                 <a href="{{ route('cheque-statuses.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('cheque-statuses.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold active' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Cheque Status
+                    Cheque Statuses
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('floors.manage'))
                 <a href="{{ route('floors.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('floors.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Floor
+                    Floors
                 </a>
                 @endif
                 @if(auth()->user()->canViewModule('unit-types.manage'))
                 <a href="{{ route('unit-types.index') }}" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 {{ Request::routeIs('unit-types.*') ? 'bg-[#00A5B7] text-white shadow-md font-bold' : 'text-white/80 hover:bg-slate-800 hover:text-white' }}">
-                    Unit Type
+                    Unit Types
                 </a>
                 @endif
             </div>
@@ -922,7 +922,7 @@
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
             </svg>
-            <span>Lock In Period</span>
+            <span>Lock-In Period</span>
         </a>
         @endif
         @if(auth()->user()->hasRole('Super Admin'))
@@ -930,7 +930,7 @@
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
             </svg>
-            <span>Database Backup</span>
+            <span>Database Backups</span>
         </a>
         @endif
         @endif
