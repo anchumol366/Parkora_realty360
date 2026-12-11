@@ -815,7 +815,7 @@
         <div class="bg-white border border-[#EFECE1] rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row gap-6 items-stretch" x-data="{ editProjectModal: false, imagePreview: null }">
             <div class="w-full lg:w-[300px] h-[240px] rounded-xl overflow-hidden shadow-sm border border-slate-150 flex-shrink-0 bg-slate-100 relative">
                 <img src="{{ $dashboardProject->display_image }}" 
-                     onerror="this.onerror=null;this.src='{{ asset('img/default-project.jpg') }}';" 
+                     onerror="this.onerror=null;this.src='{{ asset('img/default-project.jpg') }}?v=2';" 
                      alt="Project Image" 
                      class="w-full h-full object-cover">
                 <div class="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-widest shadow-sm">

@@ -108,7 +108,7 @@
             {{-- Project Image --}}
             <div class="w-full md:w-[300px] h-[240px] rounded-xl overflow-hidden relative flex-shrink-0 bg-slate-100 border border-slate-150">
                 <img src="{{ $projectImage }}" 
-                     onerror="this.onerror=null;this.src='{{ asset('img/default-project.jpg') }}';" 
+                     onerror="this.onerror=null;this.src='{{ asset('img/default-project.jpg') }}?v=2';" 
                      alt="{{ $project->name }}" 
                      class="w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>

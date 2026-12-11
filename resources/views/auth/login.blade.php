@@ -205,9 +205,9 @@
     <!-- Split 2-Column Auth Showcase Card with Golden Wave Divider -->
     <div class="login-card">
 
-        <!-- Left Column: Project Showcase (First Image) -->
+        <!-- Left Column: Project Showcase -->
         <div class="login-left-col" style="background: #011F5E;">
-            <img src="{{ asset('img/login-project.jpg') }}?v=1" 
+            <img src="{{ asset('img/login-parkora-building.jpg') }}?v=1" 
                  alt="Parkora Realty 360 Project" 
                  class="login-showcase-img">
         </div>

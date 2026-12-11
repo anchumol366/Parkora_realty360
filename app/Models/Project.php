@@ -113,7 +113,7 @@ class Project extends Model
 
         // 5. Shipped default project asset fallback
         if (file_exists(public_path('img/default-project.jpg'))) {
-            return asset('img/default-project.jpg');
+            return asset('img/default-project.jpg') . '?v=2';
         }
 
         // 6. Online architecture fallback

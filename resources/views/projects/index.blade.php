@@ -79,7 +79,7 @@
                     <!-- Project Cover Image -->
                     <div class="relative h-48 w-full overflow-hidden bg-slate-100">
                         <img src="{{ $proj->display_image }}" 
-                             onerror="this.onerror=null;this.src='{{ asset('img/default-project.jpg') }}';" 
+                             onerror="this.onerror=null;this.src='{{ asset('img/default-project.jpg') }}?v=2';" 
                              alt="{{ $proj->name }}" 
                              class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
 
